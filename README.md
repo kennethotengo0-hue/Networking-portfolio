@@ -1,2 +1,16 @@
-# Networking-portfolio
-Cisco Packet Tracer lab configurations, network topologies, and documentation
+# Networking Portfolio – Cisco CCNA (SRWE) Labs
+
+Cisco Packet Tracer lab configurations, network topologies, and technical documentation covering Switching, Routing, and Wireless Essentials (SRWE).
+
+## Completed Labs
+
+| Lab | Folder | Key Technologies & Protocols |
+| :--- | :--- | :--- |
+| **Lab 01** | [`01-SRWE-Basic-Device-Configuration`](./01-SRWE-Basic-Device-Configuration) | Cisco IOS CLI, SSH, Device Hardening, Interface Addressing |
+| **Lab 4.5.1** | [`02-SRWE-Inter-VLAN-Routing`](./02-SRWE-Inter-VLAN-Routing) | Router-on-a-Stick (802.1Q Subinterfaces), VLANs `10/20/30/88/99`, Trunking, DTP Hardening |
+
+## Repository Structure
+Each lab folder contains:
+* **`.pka` / `.pkt` file** — Completed Cisco Packet Tracer topology.
+* **`*-running-config.txt`** — Clean exported router and switch configurations.
+* **`README.md`** — Lab overview, addressing table, and verification summary.
