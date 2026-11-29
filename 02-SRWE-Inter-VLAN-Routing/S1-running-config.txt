@@ -1,0 +1,72 @@
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname S1
+!
+enable secret class
+!
+no ip domain-lookup
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+vlan 10
+ name Faculty/Staff
+vlan 20
+ name Students
+vlan 30
+ name Guest(Default)
+vlan 88
+ name Native
+vlan 99
+ name Management
+!
+interface range FastEthernet0/1 - 5
+ shutdown
+!
+interface FastEthernet0/6
+ switchport mode access
+ switchport access vlan 30
+!
+interface range FastEthernet0/7 - 10
+ shutdown
+!
+interface range FastEthernet0/11 - 17
+ switchport mode access
+ switchport access vlan 10
+!
+interface range FastEthernet0/18 - 24
+ switchport mode access
+ switchport access vlan 20
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 88
+ switchport trunk allowed vlan 10,20,30,88,99
+ switchport nonegotiate
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan99
+ ip address 172.17.99.10 255.255.255.0
+ no shutdown
+!
+ip default-gateway 172.17.99.1
+!
+banner motd #Authorized Access Only#
+!
+line con 0
+ password cisco
+ login
+ logging synchronous
+line vty 0 4
+ password cisco
+ login
+line vty 5 15
+ password cisco
+ login
+!
+end
